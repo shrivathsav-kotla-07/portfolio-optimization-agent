@@ -1,0 +1,6 @@
+opti/
+__pycache__/
+*.zip
+*.pyc
+.env
+.ipynb_checkpoints/
