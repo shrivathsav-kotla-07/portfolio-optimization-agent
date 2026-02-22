@@ -1,7 +1,7 @@
 import os
 import google.generativeai as genai
 
-genai.configure(api_key=os.getenv("AIzaSyAsBqoMnvKzXLIbvFxsXKK9gT2Ecw9seSY"))
+genai.configure(api_key=os.getenv("YOUR_GEMINI_API_KEY"))
 MODEL_NAME = "models/gemini-pro"
 
 
