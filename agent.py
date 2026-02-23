@@ -19,7 +19,8 @@ graph.set_entry_point("duration")
 
 # Conditional routing
 def route_after_duration(state):
-    if state.get("intent") == "EXPLAIN_ONLY":
+    intent = state.get("intent")
+    if intent in ["QUERY", "SUGGEST"]:
         return "explain"
     return "optimize"
 

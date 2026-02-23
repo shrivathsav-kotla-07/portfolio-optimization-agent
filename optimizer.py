@@ -2,6 +2,10 @@ import numpy as np
 from scipy.optimize import minimize
 
 def optimize_weights(durations, target_duration):
+    if target_duration is None:
+        # Fallback to current duration if somehow we got here with None
+        return [1.0 / len(durations)] * len(durations)
+        
     n = len(durations)
     x0 = np.ones(n) / n
 

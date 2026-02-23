@@ -8,16 +8,23 @@ def modified_duration(face, coupon, maturity, yield_rate):
     today = ql.Date.todaysDate()
     ql.Settings.instance().evaluationDate = today
 
-    maturity_date = today + int(365 * maturity)
+    # Ensure maturity is at least 1 day in the future
+    days_to_maturity = max(1, int(365 * maturity))
+    maturity_date = today + days_to_maturity
 
+    # For very short-term instruments (like BIL), use a smaller frequency
+    frequency = ql.Annual
+    if maturity < 1.0:
+        frequency = ql.Semiannual # Flexible for short term
+        
     schedule = ql.Schedule(
         today,
         maturity_date,
-        ql.Period(ql.Annual),
+        ql.Period(frequency),
         ql.NullCalendar(),
         ql.Unadjusted,
         ql.Unadjusted,
-        ql.DateGeneration.Forward,
+        ql.DateGeneration.Backward, # Backward logic is more robust for short durations
         False
     )
 
